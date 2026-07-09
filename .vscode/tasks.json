@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build (debug)",
+            "type": "shell",
+            "command": "clang++",
+            "args": [
+                "./platform_backends/sdl_platform_layer.cpp",
+                "-std=c++11",
+                "-g",
+                "-arch", "arm64",
+                "-Wall",
+                "-Wextra",
+                "-I", "../imgui",
+                "-I", "../imgui/backends",
+                "-I", "./libs/GLAD/include",
+                "-iframework", "/Library/Frameworks/SDL3.xcframework/macos-arm64_x86_64",
+                "-F", "/Library/Frameworks/SDL3.xcframework/macos-arm64_x86_64",
+                "-L", "./bin",
+                "-limgui",
+                "-framework", "SDL3",
+                "-framework", "OpenGL",
+                "-Wl,-rpath,@executable_path/../Frameworks",
+                "-Wl,-rpath,@loader_path/../bin",
+                "-Wl,-rpath,/Library/Frameworks/SDL3.xcframework/macos-arm64_x86_64",
+                "-o", "./bin/JungleRunner"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
